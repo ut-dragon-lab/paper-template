@@ -2,7 +2,11 @@
 
 ## Purpose
 
-This repository provides an IEEE Robotics and Automation Society (RAS) journal template and a matching author-response template for use with LaTeX and VS Code.
+This repository provides an IEEE Robotics and Automation Society (RAS) journal template and a matching author-response template for use with LaTeX and VS Code (optional).
+
+## Available Templates
+Additional paper templates may be added in the future. Currently available:  
+- [x] `ral`: IEEE Robotics and Automation Letters (RA-L)
 
 ## Structure
 
