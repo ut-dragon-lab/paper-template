@@ -1,0 +1,422 @@
+\documentclass[11pt,letterpaper]{article}
+\synctex=1
+
+% ============================================================
+% Self-contained IEEE-RAS-style author-response template
+% ============================================================
+
+% ---------- Typography ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+% \usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.06}
+
+% ---------- Page layout ----------
+\usepackage[
+  letterpaper,
+  top=23mm,
+  bottom=24mm,
+  inner=25mm,
+  outer=25mm,
+  footskip=12mm
+]{geometry}
+\pagestyle{plain}
+
+% ---------- General document tools ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{import} % Resolve paths inside round files relative to their own folders.
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\sisetup{
+  detect-weight = true,
+  quantity-product = {~},
+  per-mode = symbol,
+  inter-unit-product = \ensuremath{{}\cdot{}}
+}
+\usepackage{enumitem}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{colortbl} 
+\usepackage[normalem]{ulem}
+\usepackage{xparse}
+\usepackage{xstring}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{xr}
+\usepackage{xcite}
+\usepackage[labeled,resetlabels]{multibib}
+\usepackage{pdfpages}
+
+% --------- Custom macros ----------
+\providecommand{\ci}[1]{\scriptsize{\textcolor{gray}{~($\pm #1$)}}}
+\providecommand{\lmit}[1]{\scriptsize{\textcolor{gray}{~($#1$)}}}
+\providecommand{\cilmit}[1]{\cilmitparse#1\cilmitend}
+\def\cilmitparse#1,#2,#3\cilmitend{\scriptsize{\textcolor{gray}{~$\left(\pm #1,\ \substack{\scriptscriptstyle #2\\\scriptscriptstyle #3}\right)$}}}
+\providecommand{\Revise}[1]{\textcolor{blue}{#1}}
+\providecommand{\Remove}[1]{\textcolor{red}{\sout{#1}}} 
+\newcommand{\TODO}[1]{\textcolor{orange}{\textit{#1}}} % TODO marker: orange italic
+
+% ---------- Restrained grayscale palette ----------
+\definecolor{CommentFrame}{gray}{0.48}
+\definecolor{CommentTitle}{gray}{0.20}
+\definecolor{RuleGray}{gray}{0.72}
+\definecolor{QuoteGray}{gray}{0.42}
+
+% ============================================================
+% Reference appearance settings
+% ============================================================
+%
+% Manuscript references:
+%   \ref{ms:sec:introduction}, \pageref{ms:sec:introduction}, ...
+%   \cite{floreano2015science}
+% Appearance: manuscript blue, with NO PDF link.
+%
+% Response-local references:
+%   \ref{eq:response-example}, \ref{fig:response-example}, ...
+%   \citeR{zhao2023versatile}
+% Appearance: black, underlined, with an internal PDF link.
+%
+% Change this color to match the revised manuscript if needed.
+% 3A33FF : strong blue
+\definecolor{ManuscriptRefColor}{HTML}{000000}
+%
+% Change the underline appearance globally here. For example,
+% replace \underline{#1} with #1 to remove underlines while
+% retaining the response-local hyperlinks.
+\newcommand{\ResponseLinkStyle}[1]{\underline{#1}}
+
+% ---------- Metadata: edit these fields ----------
+\newcommand{\ManuscriptID}{IEEE-JOURNAL-TEMPLATE}
+\newcommand{\ManuscriptTitle}{%
+  Authors' Response for the IEEE Journal Template%
+}
+\newcommand{\ResponseRound}{Example Round}
+\newcommand{\MarkedManuscriptPDF}{bare_jrnl_new_sample4.pdf}
+
+% ---------- References to the revised manuscript ----------
+% Compile bare_jrnl_new_sample4.tex once to create its .aux file. Manuscript labels
+% are imported with the prefix "ms:" to prevent collisions:
+%   Sec.~\ref{ms:sec:introduction}
+%   Fig.~\ref{ms:fig_1}
+%   Table~\ref{ms:tab:table1}
+\IfFileExists{bare_jrnl_new_sample4.aux}{%
+  \externaldocument[ms:]{bare_jrnl_new_sample4}%
+  \externalcitedocument{bare_jrnl_new_sample4}%
+}{}
+
+% ---------- Two citation channels ----------
+% \cite{key}  -> reuse the citation number from the journal manuscript .aux file
+% \citeR{key} -> response-only reference numbered [R1], [R2], ...
+\newcites{R}{Response References}
+
+% Load hyperlink support only after multibib has created \citeR.
+% This keeps the manuscript and response citation channels separate.
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  filecolor=black
+]{hyperref}
+
+\newif\ifresponsebibliography
+\responsebibliographyfalse
+
+% multibib's "labeled" mode supplies the R prefix but replaces
+% hyperref's bibliography anchor. Restore that anchor so \citeR links
+% to its [R#] entry.
+\makeatletter
+\def\@bibitemR#1{%
+  \item
+  \Hy@raisedlink{\hyper@anchorstart{cite.#1}\hyper@anchorend}%
+  \if@filesw
+    \immediate\write\@auxout{%
+      \string\bibcite{#1}{R\the\value{\@listctr}}%
+    }%
+  \fi
+  \ignorespaces
+}
+\makeatother
+
+% Save the hyperlink-aware \ref implementation before applying the
+% manuscript/response-specific visual rules.
+\let\responsehyperreforiginal\ref
+\let\responsehyperpagereforiginal\pageref
+
+% A label beginning with "ms:" comes from the journal manuscript .aux file and is
+% displayed in manuscript blue without a hyperlink. All other
+% labels belong to this response and remain clickable.
+\RenewDocumentCommand{\ref}{m}{%
+  \IfBeginWith{#1}{ms:}{%
+    \textcolor{ManuscriptRefColor}{\responsehyperreforiginal*{#1}}%
+  }{%
+    \hyperref[#1]{\ResponseLinkStyle{\responsehyperreforiginal*{#1}}}%
+  }%
+}
+
+% Standard \cite is reserved for references already present in the
+% manuscript. It reuses the manuscript number and color but suppresses
+% the (nonexistent) link to the manuscript's separate bibliography.
+\makeatletter
+\NewDocumentCommand{\manuscriptcitenolink}{O{} m}{%
+  [%
+  \@tempcnta=\z@
+  \@for\responsecitekey:=#2\do{%
+    \ifnum\@tempcnta>\z@,\penalty\@m\ \fi
+    \@ifundefined{b@\responsecitekey}{%
+      \textbf{?}%
+    }{%
+      \csname b@\responsecitekey\endcsname
+    }%
+    \advance\@tempcnta\@ne
+  }%
+  \if\relax\detokenize{#1}\relax\else, #1\fi
+  ]%
+}
+\makeatother
+
+\RenewDocumentCommand{\cite}{O{} m}{%
+  \textcolor{ManuscriptRefColor}{%
+    \manuscriptcitenolink[#1]{#2}%
+  }%
+}
+
+% hyperref finalizes its citation commands at \begin{document}.
+% Reapply the visual policy afterwards so package initialization cannot
+% silently restore hyperlinks on manuscript citations.
+\AtBeginDocument{%
+  \RenewCommandCopy\responsehyperreforiginal\ref
+  \RenewDocumentCommand{\citeR}{O{} m}{%
+    \global\responsebibliographytrue
+    \makeatletter
+    \immediate\write\csname @auxoutR\endcsname{%
+      \string\citation{#2}%
+    }%
+    \makeatother
+    \hyperlink{cite.#2}{%
+      \ResponseLinkStyle{%
+        [%
+        \ifcsname b@#2\endcsname
+          \csname b@#2\endcsname
+        \else
+          \textbf{?}%
+        \fi
+        \if\relax\detokenize{#1}\relax\else, #1\fi
+        ]%
+      }%
+    }%
+  }%
+  \RenewDocumentCommand{\ref}{m}{%
+    \IfBeginWith{#1}{ms:}{%
+      \textcolor{ManuscriptRefColor}{\responsehyperreforiginal*{#1}}%
+    }{%
+      \hyperref[#1]{\ResponseLinkStyle{\responsehyperreforiginal*{#1}}}%
+    }%
+  }%
+  \RenewCommandCopy\responsehyperpagereforiginal\pageref
+  \RenewDocumentCommand{\pageref}{m}{%
+    \IfBeginWith{#1}{ms:}{%
+      \textcolor{ManuscriptRefColor}{\responsehyperpagereforiginal*{#1}}%
+    }{%
+      \hyperref[#1]{\ResponseLinkStyle{\responsehyperpagereforiginal*{#1}}}%
+    }%
+  }%
+  \RenewDocumentCommand{\cite}{O{} m}{%
+    \textcolor{ManuscriptRefColor}{%
+      \manuscriptcitenolink[#1]{#2}%
+    }%
+  }%
+}
+
+% ---------- Reviewer-comment cross-references ----------
+% Every reviewcomment automatically defines comment:<ID>. Both forms below
+% display "Comment R2-C5" and link to the corresponding comment box:
+%   Comment~\ref{comment:R2-C5}
+%   \commentref{R2-C5}
+\makeatletter
+\newcommand{\responsecommenttarget}[1]{%
+  \Hy@raisedlink{\hypertarget{comment:#1}{}}%
+  \begingroup
+    \def\@currentlabel{#1}%
+    \def\@currentHref{comment:#1}%
+    \label{comment:#1}%
+  \endgroup
+}
+\makeatother
+\newcommand{\responsecommentbookmark}[1]{%
+  \pdfbookmark[2]{Comment #1}{response-comment-#1}%
+}
+\NewDocumentCommand{\commentref}{m}{%
+  \hyperref[comment:#1]{\ResponseLinkStyle{Comment~#1}}%
+}
+
+% ---------- Response-only object numbering ----------
+\renewcommand{\theequation}{E\arabic{equation}}
+\renewcommand{\thefigure}{F\arabic{figure}}
+\renewcommand{\thetable}{T\arabic{table}}
+
+% ---------- Section hierarchy ----------
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {}{0pt}{}
+  [\vspace{2pt}\color{RuleGray}\titlerule]
+\titlespacing*{\section}{0pt}{2.1em}{1.0em}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.7em}{0.7em}
+
+% ---------- Reviewer-comment box ----------
+% Usage:
+% \begin{reviewcomment}{R1-C1}
+% Reviewer wording, reproduced verbatim.
+% \end{reviewcomment}
+\NewTColorBox{reviewcomment}{m}{
+  enhanced,
+  breakable,
+  phantom={%
+    \responsecommentbookmark{#1}%
+    \responsecommenttarget{#1}%
+  },
+  colback=white,
+  colframe=CommentFrame,
+  boxrule=0.45pt,
+  arc=0mm,
+  outer arc=0mm,
+  left=3.5mm,
+  right=3.5mm,
+  top=3.0mm,
+  bottom=3.0mm,
+  before skip=1.0em,
+  after skip=0.8em,
+  fontupper=\small,
+  before upper={%
+    \setlength{\parindent}{0pt}%
+    \setlength{\parskip}{0.45em}%
+    \textbf{Comment #1:}\enspace
+  }
+}
+
+% ---------- Author response ----------
+\newcommand{\responseheading}{%
+  \par\noindent
+  \textbf{Response:}\enspace
+}
+
+\newenvironment{authorresponse}
+  {%
+    \par\medskip
+    \begingroup
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{0.65em}
+    \responseheading
+  }
+  {%
+    \par
+    \endgroup
+    \medskip
+  }
+
+% ---------- Quoted revised-manuscript text ----------
+% Use only for text that actually appears in the revised manuscript.
+\newenvironment{revisedtext}
+  {%
+    \par\smallskip
+    \begin{tcolorbox}[
+      enhanced,
+      breakable,
+      use color stack,
+      frame hidden,
+      colback=white,
+      borderline west={1.4pt}{0pt}{QuoteGray},
+      left=3.5mm,
+      right=1.5mm,
+      top=1.5mm,
+      bottom=1.5mm,
+      before skip=0.5em,
+      after skip=0.7em
+    ]
+  }
+  {%
+    \end{tcolorbox}
+  }
+
+% Reproduce a figure/table from the revised manuscript without advancing
+% the response-only F#/T# counters. The first argument is the manuscript
+% label without the "ms:" prefix; the displayed number is read from the
+% revised manuscript's imported .aux file.
+\newcommand{\msfigurecaption}[2]{%
+  \captionof*{figure}{%
+    \textbf{Fig.~\ref{ms:#1}.}\enspace #2%
+  }%
+}
+
+\newcommand{\mstablecaption}[2]{%
+  \captionof*{table}{%
+    \textbf{TABLE~\ref{ms:#1}: }#2%
+  }%
+}
+
+\newcommand{\manuscriptlocation}[1]{%
+  \par\noindent\textbf{Location in the revised manuscript:}\enspace #1\par
+}
+
+% ---------- Title block ----------
+\newcommand{\maketitleblock}{%
+  \begin{center}
+    {\LARGE \ManuscriptTitle\par}
+  \end{center}
+  \vspace{0.9em}
+  \noindent
+  \textbf{Manuscript ID:}\enspace\ManuscriptID
+  \hfill
+  \textbf{Revision:}\enspace\ResponseRound
+  \par
+  \vspace{0.7em}
+  \color{RuleGray}\hrule
+  \color{black}
+  \vspace{1.2em}
+}
+
+\begin{document}
+
+\maketitleblock
+
+\subimport{reviews/round1/}{response.tex}
+
+% Existing manuscript reference (reuses the manuscript number):
+%   \cite{floreano2015science}
+%
+% Response-only supporting reference (numbered [R1], [R2], ...):
+%   \citeR{zhao2023versatile}
+%
+% Both channels read entry metadata from references.bib.
+
+% Print the response-only bibliography only when \citeR is used.
+\ifresponsebibliography
+  \bibliographystyleR{IEEEtran}
+  \bibliographyR{references}
+\fi
+
+% ============================================================
+% Append the author's marked manuscript automatically.
+% The response remains independently compilable if the PDF is absent.
+% ============================================================
+\IfFileExists{\MarkedManuscriptPDF}{%
+  \clearpage
+  \includepdf[
+    pages=-,
+    pagecommand={},
+    fitpaper=true
+  ]{\MarkedManuscriptPDF}
+}{}
+
+\end{document}

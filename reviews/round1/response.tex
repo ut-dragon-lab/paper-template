@@ -1,0 +1,101 @@
+% This file is imported by ../../response.tex.
+% Compile ../../bare_jrnl_new_sample4.tex first, then ../../response.tex.
+\section{Associate Editor}
+
+\begin{reviewcomment}{AE-Summary}
+This paper is well written and the authors have addressed the reviewers' comments. I recommend that the paper be accepted for publication.
+\end{reviewcomment}
+\begin{authorresponse}
+We thank the editor and reviewers for their time and constructive feedback.
+This example response is intentionally based only on material from the IEEE
+journal sample. It demonstrates links to the manuscript, links between reviewer
+comments, quoted revised text, response-local objects, and an additional
+response-only reference.
+\end{authorresponse}
+
+\section{Reviewer 1}
+
+\begin{reviewcomment}{R1-C1}
+Please add a representative reference to the Introduction and identify exactly
+where the corresponding change appears in the revised manuscript.
+\end{reviewcomment}
+
+\begin{authorresponse}
+Thank you for this suggestion. We added a representative discussion of small
+autonomous drones and cited Floreano and Wood~\cite{floreano2015science}. This
+standard citation reuses the reference number assigned by the journal
+manuscript. The change appears in Section~\ref{ms:sec:introduction} on
+page~\pageref{ms:sec:introduction}.
+
+For comparison, this response also cites work that is not cited by the journal
+sample. The articulated aerial robot DRAGON is therefore included through the
+response-only citation channel~\citeR{zhao2023versatile}; it is listed separately
+under ``Response References.''
+
+\manuscriptlocation{Section~\ref{ms:sec:introduction},
+page~\pageref{ms:sec:introduction}.}
+
+\begin{revisedtext}
+Small autonomous drones illustrate how advances in sensing, computation, and
+fabrication can broaden the capabilities of aerial
+robots~\cite{floreano2015science}.
+\end{revisedtext}
+\end{authorresponse}
+
+\begin{reviewcomment}{R1-C2}
+Please demonstrate that the response can cross-reference both objects in the
+revised manuscript and objects created only in the response letter.
+\end{reviewcomment}
+
+\begin{authorresponse}
+The imported manuscript labels allow direct references to
+Fig.~\ref{ms:fig_1}, Table~\ref{ms:tab:table1}, and
+Eq.~(\ref{ms:deqn_ex1a}). Their page numbers can also be imported; for example,
+Fig.~\ref{ms:fig_1} appears on page~\pageref{ms:fig_1}.
+
+The response may also contain its own numbered objects. Equation~\ref{eq:response-example}
+is local to this letter and uses the response-specific prefix. Its content is
+taken from the IEEE journal sample rather than from an external manuscript.
+
+\begin{equation}
+  x = \sum_{i=0}^{n} 2{i}Q.
+  \label{eq:response-example}
+\end{equation}
+
+Finally, reviewer comments are linkable. For example, \commentref{R1-C1}
+returns to the preceding request and its response.
+\end{authorresponse}
+
+\begin{reviewcomment}{R1-C3}
+Please quote the revised manuscript text and reproduce a manuscript figure and
+table so that the changes can be checked without searching through the paper.
+\end{reviewcomment}
+
+\begin{authorresponse}
+The revised sentence is quoted in the response to \commentref{R1-C1}. The
+following image reproduces Fig.~\ref{ms:fig_1} from the journal sample together
+with its original manuscript number and caption.
+
+\begin{center}
+\includegraphics[width=2.5in]{../../fig1}
+\msfigurecaption{fig_1}{Simulation results for the network.}
+\end{center}
+
+The following table similarly reproduces the content of the journal sample's
+Table~\ref{ms:tab:table1}. These manuscript captions do not advance the
+response-only figure or table counters.
+
+\begin{center}
+\mstablecaption{tab:table1}{An Example of a Table}
+\begin{tabular}{|c||c|}
+\hline
+One & Two\\
+\hline
+Three & Four\\
+\hline
+\end{tabular}
+\end{center}
+
+\manuscriptlocation{Fig.~\ref{ms:fig_1}, page~\pageref{ms:fig_1};
+Table~\ref{ms:tab:table1}, page~\pageref{ms:tab:table1}.}
+\end{authorresponse}
